@@ -49,6 +49,22 @@ To streamline the initial analysis phase and eliminate repetitive tasks, this la
 - **`ioc_extractor.py`**: Utilizes advanced Regular Expressions (RegEx) to automatically scan text contents and harvest Indicators of Compromise (IoCs), including IPv4 addresses, URLs/domains, and email addresses.
 - **`triage.py`**: The orchestration script. It loops through the `raw_emails/` queue, runs the parser and extractor sequentially, and generates a structured master investigation report (`artifacts/triage_report.json`).
 
+## 🌐 Ecosystem Integration: Threat Intelligence Automation
+
+To demonstrate a complete Security Operations (SecOps) lifecycle, the network Indicators of Compromise (IoCs) extracted from this lab are actively fed into my companion repository: **[Threat Intelligence Triage Automation](https://github.com/magda-uk/threat-intel-extractor/blob/main/README.md)**.
+
+By applying software engineering principles, the manual triage process is scaled through API integration:
+1. Originating IP addresses are extracted from the `.eml` `Received:` headers of the cases above.
+2. A custom Python script queries the AbuseIPDB REST API in bulk to enrich the indicators.
+3. The dataset is exported to a structured CSV and mapped via **Power BI** to visualize the threat actor infrastructure globally.
+
+**Key Analytical Finding: The "0% Risk Score" Paradox**
+
+During the automated triage of these real-world campaigns, the Threat Intel API returned a **0% risk score** for the origin IPs. This highlights a sophisticated evasion strategy:
+* Attackers actively abused **trusted cloud infrastructure** (Hetzner, OVH, Oracle) and **legitimate enterprise gateways** (Google, Amazon SES, SparkPost) to bypass SPF/DKIM filters.
+* *Conclusion:* Static IP reputation is insufficient for modern SOC triage. Automated IP checks must be correlated with behavioral analysis and payload inspection, as modern adversaries hide behind the positive reputation of legitimate cloud hosting.
+
+*(Check out the [Threat Intelligence Automation Repo](https://github.com/magda-uk/threat-intel-extractor) to see the Python script and the Power BI geographic threat map).*
 
 ## 🟨 Tools & Investigative Methodology
 
@@ -77,25 +93,36 @@ To maintain a secure laboratory environment, all investigations adhere to strict
 ```text
 phishing-incident-response-lab/
 │
-├── automation/                          # Custom Python triage tools
+├── automation/                                # Custom Python triage tools
 │   ├── eml_parser.py
 │   ├── ioc_extractor.py
 │   └── triage.py
 │
-├── cases/                               # Consolidated Incident Reports
-│   ├── santander-invoice-phishing/      # High Severity
+├── cases/                                     # Consolidated Incident Reports
+│   ├── santander-invoice-phishing/            # High Severity
 │   │   ├── incident-report.md
 │   │   ├── santander-iocs.json
 │   │   └── images/
 │   │
-│   ├── nhs-medicare-phishing/           # Medium Severity
+│   ├── mercadona-phishing-evasion/            # High Severity
 │   │   ├── incident-report.md
 │   │   └── images/
 │   │
-│   └── commercial-grayware-glasses/     # Low Severity (Grayware)
+│   ├── nhs-medicare-credential-harvesting/    # Medium Severity
+│   │   ├── incident-report.md
+│   │   └── images/
+│   │
+│   ├── TV Licensing Phishing via Amazon/      # Medium Severity
+│   │   ├── incident-report.md
+│   │   └── images/
+│   │
+│   ├── commercial-grayware-glasses/           # Low Severity (Grayware)
+│   │   └── incident-report.md
+│   │
+│   └── advance-fee-fraud/                     # Low Severity (419 Scam)
 │       └── incident-report.md
 │
-└── raw_emails/                          # (Local Quarantine) Live .eml files
+└── raw_emails/                                # (Local Quarantine) Live .eml files
 ```
 ## ♻️ Active Development Roadmap
 
