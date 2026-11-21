@@ -23,6 +23,10 @@ The core of this repository consists of detailed, step-by-step incident reports,
 
   Investigation of a persistent phishing campaign utilizing advanced Secure Email Gateway (SEG) evasion tactics. Demonstrates analysis of Bayesian Poisoning (hidden HTML text padding), full-body Base64 encoding, infrastructure rotation (Hetzner to OVH), and the abuse of Google Cloud Storage for payload hosting.
 
+- 🔴 **[Case: Motor Finance Review (Authenticated Phishing & MIME Evasion)](./cases/motor-finance-mime-evasion/README.md)** <img src="https://img.shields.io/badge/Severity-High-critical?style=flat-square&labelColor=black" align="center">
+
+  Investigation of a UK Motor Finance claim lure sent from a fully authenticated attacker domain (`filmfestivalsdays.com`) passing SPF, DKIM, and strict DMARC (`p=REJECT`). Highlights forged enterprise ESP headers (Klaviyo, Salesforce, Substack), zero-byte "phantom" MIME attachments, subject/sender UI padding, and hidden MITRE CWE Bayesian poisoning.
+
 - 🟠 **[Case: NHS / Medicare Credential Harvesting](./cases/nhs-medicare-credential-harvesting/README.md)** <img src="https://img.shields.io/badge/Severity-Medium-FF8C00?style=flat-square&labelColor=black" align="center">
 
   Detailed credential harvesting investigation targeting victims with a fake "Free Medicare Kit" lure. Analyzes advanced evasion techniques, including the abuse of legitimate Google Cloud Storage (`storage.googleapis.com`) for payload hosting, DGA return-path routing, and manual extraction of Base64-tracked URLs hidden within HTML attributes.
@@ -30,6 +34,10 @@ The core of this repository consists of detailed, step-by-step incident reports,
 - 🟠 **[Case: TV Licensing / Amazon SES Evasion](./cases/TV%20Licensing%20Phishing%20via%20Amazon/README.md)** <img src="https://img.shields.io/badge/Severity-Medium-FF8C00?style=flat-square&labelColor=black" align="center">
 
   Analysis of a credential harvesting campaign spoofing TV Licensing. Demonstrates advanced email filter bypass techniques through the hijacking of a high-reputation educational domain (`unal.edu.co`) combined with the abuse of legitimate Amazon SES routing infrastructure.
+
+- 🟠 **[Case: TREXIPTV (GCS Hosting & URL Fragment Tracking)](./cases/trexiptv-cloud-abuse/README.md)** <img src="https://img.shields.io/badge/Severity-Medium-FF8C00?style=flat-square&labelColor=black" align="center">
+
+  Analysis of a Spanish-language streaming lure abusing Google Cloud Storage (`storage.googleapis.com`) to host HTML payloads organized in date-stamped buckets. Highlights automated Java/Tomcat mass-mailing infrastructure, client-side victim tracking via URL `#` fragments, and filtering of benign XML namespace false positives (`w3.org`).
 
 - 🟢 **[Case: Optics Email Marketing (Grayware)](./cases/commercial-grayware-glasses/README.md)** <img src="https://img.shields.io/badge/Severity-Low_/_Spam-28a745?style=flat-square&labelColor=black" align="center">
 
@@ -39,8 +47,6 @@ The core of this repository consists of detailed, step-by-step incident reports,
 
   Triage of a mass-mailing social engineering campaign. Highlights threat actor infrastructure rotation, manual extraction of mismatched `Reply-To` headers, and demonstrates how legitimate Google infrastructure is abused to falsely pass SPF, DKIM, and DMARC authentication checks.
 
-
-
 ## 🐍 Python Automation Engine (Bulk Triage)
 
 To streamline the initial analysis phase and eliminate repetitive tasks, this laboratory features a custom-built Python automation toolkit designed to process raw evidence in bulk:
@@ -49,97 +55,38 @@ To streamline the initial analysis phase and eliminate repetitive tasks, this la
 - **`ioc_extractor.py`**: Utilizes advanced Regular Expressions (RegEx) to automatically scan text contents and harvest Indicators of Compromise (IoCs), including IPv4 addresses, URLs/domains, and email addresses.
 - **`triage.py`**: The orchestration script. It loops through the `raw_emails/` queue, runs the parser and extractor sequentially, and generates a structured master investigation report (`artifacts/triage_report.json`).
 
-## 🌐 Ecosystem Integration: Threat Intelligence Automation
+## 🌐 Companion Project: Threat Intelligence Automation
 
-To demonstrate a complete Security Operations (SecOps) lifecycle, the network Indicators of Compromise (IoCs) extracted from this lab are actively fed into my companion repository: **[Threat Intelligence Triage Automation](https://github.com/magda-uk/threat-intel-extractor/blob/main/README.md)**.
+To scale this lab into an end-to-end SecOps workflow, originating IPs extracted from these cases are fed into my companion repository: **[Threat Intelligence Triage Automation](https://github.com/magda-uk/threat-intel-extractor)**.
 
-By applying software engineering principles, the manual triage process is scaled through API integration:
-1. Originating IP addresses are extracted from the `.eml` `Received:` headers of the cases above.
-2. A custom Python script queries the AbuseIPDB REST API in bulk to enrich the indicators.
-3. The dataset is exported to a structured CSV and mapped via **Power BI** to visualize the threat actor infrastructure globally.
+A Python script enriches the IoCs in bulk via the **AbuseIPDB API** and exports the dataset to **Power BI** for geographic threat mapping—highlighting the *"0% Risk Score" paradox* caused by attackers abusing trusted cloud providers (Hetzner, OVH, Oracle, Google, Amazon SES).
 
-**Key Analytical Finding: The "0% Risk Score" Paradox**
+## 🟨 Tools & Safe Handling
 
-During the automated triage of these real-world campaigns, the Threat Intel API returned a **0% risk score** for the origin IPs. This highlights a sophisticated evasion strategy:
-* Attackers actively abused **trusted cloud infrastructure** (Hetzner, OVH, Oracle) and **legitimate enterprise gateways** (Google, Amazon SES, SparkPost) to bypass SPF/DKIM filters.
-* *Conclusion:* Static IP reputation is insufficient for modern SOC triage. Automated IP checks must be correlated with behavioral analysis and payload inspection, as modern adversaries hide behind the positive reputation of legitimate cloud hosting.
+All artefacts are analysed strictly in isolated environments—never executed locally—with raw `.eml` files and malicious attachments quarantined via `.gitignore`.
 
-*(Check out the [Threat Intelligence Automation Repo](https://github.com/magda-uk/threat-intel-extractor) to see the Python script and the Power BI geographic threat map).*
-
-## 🟨 Tools & Investigative Methodology
-
-These investigations utilise standard SOC analyst toolsets to extract Indicators of Compromise (IoCs) and validate threat intelligence:
-- **Email Header Inspection:** Outlook / Thunderbird raw header extraction.
-- **DNS & Routing Validation:** MxToolbox (SPF, DKIM, DMARC, IP reputation).
-- **Artefact Detonation & Sandbox:** ANY.RUN, Hybrid Analysis, Joe Sandbox.
-- **File & URL Reputation:** VirusTotal.
-- **Deobfuscation:** CyberChef.
-
-
-
-## 🟨 Security & Evidence Handling
-
-To maintain a secure laboratory environment, all investigations adhere to strict incident response protocols:
-- All artefacts are handled exclusively within isolated environments or via **GitHub’s safe static preview**.
-- No local execution of attachments or scripts.
-- Raw `.eml` files and malicious PDFs are strictly quarantined locally and ignored via `.gitignore`.
-
-
-
-
+| Phase | Tools Used |
+| :--- | :--- |
+| **Header & DNS Validation** | Raw `.eml` inspection, MxToolbox (SPF, DKIM, DMARC) |
+| **Deobfuscation** | CyberChef (Base64, URL decoding, HTML inspection) |
+| **Reputation & Sandboxing** | VirusTotal, AbuseIPDB, ANY.RUN, Hybrid Analysis, Joe Sandbox |
 
 ## 🟨 Repository Structure
 
 ```text
 phishing-incident-response-lab/
-│
-├── automation/                                # Custom Python triage tools
-│   ├── eml_parser.py
-│   ├── ioc_extractor.py
-│   └── triage.py
-│
-├── cases/                                     # Consolidated Incident Reports
-│   ├── santander-invoice-phishing/            # High Severity
-│   │   ├── incident-report.md
-│   │   ├── santander-iocs.json
-│   │   └── images/
-│   │
-│   ├── mercadona-phishing-evasion/            # High Severity
-│   │   ├── incident-report.md
-│   │   └── images/
-│   │
-│   ├── nhs-medicare-credential-harvesting/    # Medium Severity
-│   │   ├── incident-report.md
-│   │   └── images/
-│   │
-│   ├── TV Licensing Phishing via Amazon/      # Medium Severity
-│   │   ├── incident-report.md
-│   │   └── images/
-│   │
-│   ├── commercial-grayware-glasses/           # Low Severity (Grayware)
-│   │   └── incident-report.md
-│   │
-│   └── advance-fee-fraud/                     # Low Severity (419 Scam)
-│       └── incident-report.md
-│
-└── raw_emails/                                # (Local Quarantine) Live .eml files
+├── automation/             # Custom Python triage toolkit (eml_parser, ioc_extractor, triage)
+├── cases/                  # Consolidated incident reports (see Dashboard above)
+│   └── <case-name>/
+│       ├── incident-report.md
+│       └── images/         # Redacted evidence & header screenshots
+└── raw_emails/             # Local quarantine for live .eml files (gitignored)
 ```
-## ♻️ Active Development Roadmap
 
-This laboratory is continuously updated with new artefacts and automated triage capabilities. 
-
-Current priorities include:
-- ✅ **Python Automation Toolkit (`eml_parser.py`, `ioc_extractor.py`)**: Fully developed and tested. Safely parses raw `.eml` files, automatically decodes Base64/Quoted-Printable evasion payloads, and extracts IOCs in bulk.
-
-* Expanding incident reports to cover QR code phishing (Quishing) and Business Email Compromise (BEC) attempts.
-
-* Mapping Credential Harvesting campaigns to subsequent MFA Fatigue attacks.
-
-* Integrating Sigma rules to detect malicious email forwarding and inbox rules.
+## 🟩 Connect with me
 
 
-## 🟩Connect with me
-
-[![Magda Dominguez LinkedIn](https://img.shields.io/badge/Magda_Dominguez-Connect_on_LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=000000)](https://www.linkedin.com/in/magda-d-infosec)
-
-I'm actively seeking a Cyber Security / SOC role where I can bring my structured troubleshooting, log analysis, and secure architecture skills to a dedicated security team.
+> **Author:** Magda Dominguez  
+> **Focus:** Blue Team Operations | SOC Investigations | Logistics-to-SOC Analytical Mindset  
+> 
+> [![LinkedIn](https://img.shields.io/badge/Connect-LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white&labelColor=111827)](https://www.linkedin.com/in/magda-d-infosec) [![GitHub](https://img.shields.io/badge/Portfolio-GitHub-1A1B27?style=flat-square&logo=github&logoColor=white&labelColor=111827)](https://github.com/magda-uk)
