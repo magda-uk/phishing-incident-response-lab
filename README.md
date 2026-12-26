@@ -51,6 +51,14 @@ The core of this repository consists of detailed, step-by-step incident reports,
 
   Triage of a mass-mailing social engineering campaign. Highlights threat actor infrastructure rotation, manual extraction of mismatched `Reply-To` headers, and demonstrates how legitimate Google infrastructure is abused to falsely pass SPF, DKIM, and DMARC authentication checks.
 
+## 📡 Threat Intelligence Briefs
+
+Focused analyses of emerging real-world email evasion techniques and infrastructure abuses relevant to SOC triage:
+
+- 🛡️ **[SoftSeal: M365 Email Authentication Bypass (ADV260002)](./threat-intel/softseal-m365-auth-bypass.md)** <img src="https://img.shields.io/badge/Topic-SPF%2FDMARC%2FARC_Bypass-4B0082?style=flat-square&labelColor=black" align="center">
+
+  Technical breakdown of the late-2026 SoftSeal campaign (Guardio Labs) abusing M365 `HybridOnPrem` connectors and Enhanced Filtering to spoof 100+ brands. Documents forensic header hunting clues (`CIP:` vs `H:`, `X-OriginatorOrg` mismatch, `SFP:1501`) and Microsoft's hardening guidance.
+
 ## 🐍 Python Automation Engine (Bulk Triage)
 
 To streamline the initial analysis phase and eliminate repetitive tasks, this laboratory features a custom-built Python automation toolkit designed to process raw evidence in bulk:
@@ -86,6 +94,8 @@ phishing-incident-response-lab/
 │       ├── artifacts/      # Sanitised IoCs or audit log exports (JSON)
 │       └── images/         # Redacted evidence & header screenshots
 └── raw_emails/             # Local quarantine for live .eml files (gitignored)
+├── threat-intel/           # Threat Intelligence briefs on emerging evasion TTPs
+│   └── softseal-m365-auth-bypass.md
 ```
 
 ## 🟩 Connect with me
