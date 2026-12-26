@@ -2,7 +2,7 @@
 <p align="left">
   <img src="https://img.shields.io/badge/Status-Investigated-00AEEF??style=flat-square&labelColor=black">
   <img src="https://img.shields.io/badge/Severity-High-critical?style=flat-square&labelColor=black">
-  <img src="https://img.shields.io/badge/Vector-Email-9b59ff??style=flat-square&labelColor=black">
+  <img src="https://img.shields.io/badge/Vector-Email-9b59ff?style=flat-square&labelColor=black">
   <img src="https://img.shields.io/badge/MITRE_ATT%26CK-T1566.001_(Phishing)-4B0082?style=flat-square&labelColor=black">
   <img src="https://img.shields.io/badge/Artefact-Malicious_PDF-1a0066??style=flat-square&labelColor=black">
 </p>
@@ -18,7 +18,8 @@ This case involves a real-world phishing campaign impersonating Santander ("Sant
 *   **Recipients:** Multiple unrelated victims (Mass-targeting).
 
 * **Email Overview & Headers:**
-![Email overview](./images/email-overview.png)
+
+* ![Email overview](./images/email-overview.png)
 ![Header details](./images/email-header.png)
 
 * **Spoofing & Evasion Indicators:**
@@ -29,74 +30,67 @@ This case involves a real-world phishing campaign impersonating Santander ("Sant
 
 Authentication mechanisms should always be reviewed when investigating phishing campaigns, as threat actors increasingly abuse legitimate email services to distribute malicious content.
 
-  | Control | Result | Assessment |
-  |----------|----------|----------|
-  | SPF | Pass* | Email originated from authorised infrastructure associated with `infakt.pl`. |
-  | DKIM | Pass* | Message integrity preserved through the legitimate sending platform. |
-  | DMARC | Pass* | Alignment checks likely passed due to the abuse of a trusted third-party service. |
+| Control | Result | Assessment |
+| :--- | :--- | :--- |
+| **SPF** | Pass* | Email originated from authorised infrastructure associated with `infakt[.]pl`. |
+| **DKIM** | Pass* | Message integrity preserved through the legitimate sending platform. |
+| **DMARC** | Pass* | Alignment checks likely passed due to the abuse of a trusted third-party service. |
 
-  > *Authentication results should be verified directly from the message headers.
+> *Authentication results should be verified directly from the message headers.
 
- * **Analyst Assessment**
-
-    Successful SPF, DKIM and DMARC validation does not automatically indicate a legitimate email.
-
-    In this case, the threat actor abused a legitimate invoicing platform (`infakt.pl`) to distribute phishing content. This technique increases delivery success rates and reduces the likelihood of email gateway filtering.
-
-
+- **Analyst Assessment:**
+  Successful SPF, DKIM, and DMARC validation does not automatically indicate a legitimate email. In this case, the threat actor abused a legitimate invoicing platform (`infakt[.]pl`) to distribute phishing content, increasing delivery success rates and reducing the likelihood of email gateway filtering.
 
 ## 🔹MITRE ATT&CK Mapping
 
 | Tactic | Technique | ID | Evidence |
-|----------|----------|----------|----------|
-| Initial Access | Phishing: Spearphishing Attachment | [T1566.001](https://attack.mitre.org/techniques/T1566/001/) | PDF attachment used as a social engineering lure |
-| Initial Access | Phishing: Spearphishing Link | [T1566.002](https://attack.mitre.org/techniques/T1566/002/) | Email directs victims to an external phishing website |
-| Resource Development | Compromise Infrastructure | [T1584](https://attack.mitre.org/techniques/T1584/) | Legitimate website suspected of hosting phishing content |
-| Credential Access | Input Capture: Web Portal Capture | [T1056.003](https://attack.mitre.org/techniques/T1056/003/) | Expected credential harvesting through fake banking page |
+| :--- | :--- | :--- | :--- |
+| Initial Access | Phishing: Spearphishing Attachment | [T1566.001](https://attack.mitre.org/techniques/T1566/001/) | PDF attachment used as a social engineering lure. |
+| Initial Access | Phishing: Spearphishing Link | [T1566.002](https://attack.mitre.org/techniques/T1566/002/) | Email directs victims to an external phishing website. |
+| Resource Development | Compromise Infrastructure | [T1584](https://attack.mitre.org/techniques/T1584/) | Legitimate website compromised to host phishing content. |
+| Credential Access | Input Capture: Web Portal Capture | [T1056.003](https://attack.mitre.org/techniques/T1056/003/) | Expected credential harvesting through fake banking page. |
 
 > MITRE ATT&CK mappings are based on observed attacker behaviour and available evidence collected during the investigation.
- 
- **Primary Assessment**
 
-  The phishing URL represents the primary attack vector. The PDF serves as a supporting social engineering artefact designed to increase trust and drive victim interaction with the malicious link.
+**Primary Assessment:**
+The phishing URL represents the primary attack vector. The PDF serves as a supporting social engineering artefact designed to increase trust and drive victim interaction with the malicious link.
 
 ## 🔹Indicators of Compromise (IOCs)
-Extracted artifacts identified during the initial triage for threat intelligence lookups and SIEM log searches.
+Extracted artefacts identified during initial triage for threat intelligence lookups and SIEM log searches (defanged for safe handling):
 
 | IOC Type | IOC Value | Source | Description | Risk Level |
 | :--- | :--- | :--- | :--- | :--- |
-| **Sender Email** | `uzytkownicy@infakt.pl` | Email Header | Compromised or abused legitimate invoicing service | High |
-| **Reply-To** | `mouhisenm333@icloud.com` | Email Header | Attacker-controlled personal email address | High |
+| **Sender Email** | `uzytkownicy@infakt[.]pl` | Email Header | Compromised or abused legitimate invoicing service | High |
+| **Reply-To** | `mouhisenm333@icloud[.]com` | Email Header | Attacker-controlled personal email address | High |
 | **Message-ID** | `<80e64edf394b9cc28266b09...>` | Email Header | Unique message identifier | Medium |
-| **URL (Visible)** | `http://limes-plus.com/` | Email Body | Fake security update landing page | High |
-| **Domain** | `limes-plus.com` | Email Body | Root domain with no Santander affiliation | High |
-| **IP Address** | `172.67.213.19` | VirusTotal / DNS | Resolved IP of the malicious domain | High |
-| **Attachment Name**| `Invoice Actualizacion de seguridad de cuenta.pdf` | Attachment | Suspicious attachment acting as a social engineering lure | High |
-| **Attachment Hash**| `8dd0db13748181fd1399509406f21a03c25272245619bbe2b16a7feaa4245434` | Attachment | SHA256 hash of the PDF attachment | High |
-
+| **URL (Defanged)** | `hxxp://limes-plus[.]com/` | Email Body | Fake security update landing page | High |
+| **Domain** | `limes-plus[.]com` | Email Body | Root domain with no Santander affiliation | High |
+| **IP Address** | `172[.]67[.]213[.]19` | VirusTotal / DNS | Cloudflare-proxied IP resolving for the malicious domain | High |
+| **Attachment Name** | `Invoice Actualizacion de seguridad de cuenta.pdf` | Attachment | Suspicious attachment acting as a social engineering lure | High |
+| **Attachment Hash** | `8dd0db13748181fd1399509406f21a03c25272245619bbe2b16a7feaa4245434` | Attachment | SHA-256 hash of the PDF attachment | High |
 
 ## 🔹URL & Infrastructure Analysis
 The email body instructs the user to update their account security by visiting an external link.
 
 ➡️ **Deobfuscation & Defanging (CyberChef):**
-  To safely analyze and document the malicious link, the raw URL was processed through CyberChef.
-  **Raw URL:** `http://limes-plus.com/`   
-  **Defanged Output:** `hxxp://limes-plus[.]com/`
+To safely analyse and document the malicious link, the raw URL was processed through CyberChef.
+- **Raw URL (Fenced):** `http://limes-plus.com/`
+- **Defanged Output:** `hxxp://limes-plus[.]com/`
 
-   ![CyberChef Defang URL](./images/defang.png)
+![CyberChef Defang URL](./images/defang.png)
 
 ➡️ **HTTP Header & Infrastructure Analysis:**
-  Direct interrogation of the landing page's HTTP response (`hxxps://limes-plus[.]com/index.php/lp/en`) revealed critical infrastructure details:
-  
- **Compromised Legitimate Server:** The HTML meta tags explicitly returned `generator: Open Journal Systems 3.5.0.5`. This confirms the domain is a legitimate academic publishing platform that has been compromised by the threat actor to host the phishing directory.
-  
+Direct interrogation of the landing page's HTTP response (`hxxps://limes-plus[.]com/index.php/lp/en`) revealed critical infrastructure details:
+
+**Compromised Legitimate Server:** The HTML meta tags explicitly returned `generator: Open Journal Systems 3.5.0.5`. This confirms the domain is a legitimate academic publishing platform that has been compromised by the threat actor to host the phishing directory.
+
 ![HTML Meta Tags - OJS Generator](./images/html-meta-ojs.png)
 
- **CDN Masking:** HTTP headers (`server: cloudflare`) indicate the infrastructure is routed through Cloudflare, masking the true origin IP and providing a layer of evasion against automated security scanners. The server is running `PHP/8.2.34` powered by `LiteSpeed`.
+**CDN Masking:** HTTP headers (`server: cloudflare`) indicate the infrastructure is routed through Cloudflare, masking the true origin IP and providing a layer of evasion against automated security scanners. The server is running `PHP/8.2.34` powered by `LiteSpeed`.
 
 ![HTTP Headers - Cloudflare & LiteSpeed](./images/http-headers-cloudflare.png)
 
-> **Analytical Note (HTTPS Misconception):** Because `limes-plus[.]com` is a legitimate compromised site proxied behind Cloudflare, visitors are presented with a valid HTTPS padlock. TLS only encrypts credentials in transit,it does not verify domain ownership, brand legitimacy, or the integrity of the hosted page.
+> **Analytical Note (HTTPS Misconception):** Because `limes-plus[.]com` is a legitimate compromised site proxied behind Cloudflare, visitors are presented with a valid HTTPS padlock. TLS only encrypts credentials in transit—it does not verify domain ownership, brand legitimacy, or the integrity of the hosted page.
 
 **Threat Intelligence (VirusTotal & Evasion):**
   *   **VirusTotal Scan:** The root domain currently has a clean reputation score (0/93 malicious detections). 
