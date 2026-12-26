@@ -9,3 +9,5 @@ __pycache__/
 artifacts/triage_report.json
 artifacts/triage_report_*.json
 !artifacts/triage_report.example.json
+
+automation/redactions.txt
