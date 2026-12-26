@@ -54,6 +54,8 @@ This case is a textbook demonstration of why **passing SPF, DKIM, and DMARC does
 
 Authentication protocols only verify *who* sent the email and that it wasn't altered in transit—they do not verify *intent*. Because the attacker owns `filmfestivalsdays[.]com`, they configured valid DNS records to achieve a 100% green authentication pass, bypassing basic spoofing defences.
 
+> **Related Threat Intelligence:** While this campaign achieves green authentication checks via an attacker-owned domain, adversaries also exploit trusted cloud relays to spoof major brands with passing SPF, DMARC, and ARC verdicts see the **[SoftSeal M365 Authentication Bypass Brief](../../threat-intel/softseal-m365-auth-bypass.md)** for a comparative breakdown.
+
 ---
 
 ## ▫️MITRE ATT&CK Mapping
@@ -109,6 +111,8 @@ A MIME (Multipurpose Internet Mail Extensions) part is a building block inside a
 ![Image-Input Redirector Links](./images/motor-finance-input-links.png)
 Instead of standard `<img>` tags, the attacker wrapped clickable lures inside HTML form tags (`<INPUT type="image" SRC="...">`) pointing to `ra130.php` with Base64-encoded query strings. During initial automated triage, these nested MIME and HTML quirks caused basic regex extraction to return zero URLs—highlighting why **manual raw `.eml` inspection remains essential** when an email looks suspicious despite clean automated output.
 
+> **Analytical Note (Redirect Chains & HTTPS):** Although the initial link uses `hxxp://`, server-side PHP redirectors (`ra130.php`) commonly forward victims to downstream HTTPS claims portals displaying a valid TLS padlock. HTTPS only encrypts submitted PII in transit—it never validates that a claims portal is authorised or legitimate.
+
 ---
 
 ## ▫️Impact Assessment
@@ -124,7 +128,7 @@ If a recipient clicks the image-based lure, they are redirected through `ra130.p
 2. **Tenant-Wide Email Purge:** Search and hard-delete all emails matching the sender domain `*@*filmfestivalsdays[.]com` or the subject prefix `YOUR AGREEMENT QUALIFIES...`.
 3. **Threat Hunting:** Query proxy and DNS logs for outbound HTTP requests to `filmfestivalsdays[.]com/ra130.php` to identify any endpoints that clicked the lure.
 4. **Content-Based Detection Rules:** Tune SEG heuristics to flag emails containing zero-dimension hidden `<div>` blocks, excessive subject-line whitespace padding, or conflicting ESP headers (e.g., Klaviyo and Salesforce headers appearing in the same message).
-
+5. **Redirect Detonation & Parser Hardening:** Enable time-of-click URL rewriting/detonation to inspect final redirect destinations behind PHP scripts, and extend custom triage scripts (`ioc_extractor.py`) to recursively unpack nested MIME parts and parse `INPUT` / `SRC` HTML attributes.
 ---
 
 ## ▫️Attack Timeline
