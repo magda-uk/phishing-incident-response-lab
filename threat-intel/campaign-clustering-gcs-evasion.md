@@ -83,7 +83,7 @@ flowchart LR
 
 | Sample (`Date`) | Originating IPv4 | `Return-Path` ID | `Message-ID` / Evasion Notes | GCS Paths (`#4` CTA / `#5` Opt-Out) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Mercadona Foodbox** (`14 Oct 2026`) | `141[.]94[.]247[.]208` | `372-332273` | `@convertkit-mail2.com` · `Delegation` + `8bit+` | `xacto/storage.datavero.htm` |
+| **Mercadona Foodbox** (`14 Oct 2026`) | `141[.]94[.]247[.]208` (`AS16276`, OVH SAS, FR · VT `1` susp) | `372-332273` | `@convertkit-mail2.com` · `Delegation` + `8bit+` | `xacto/storage.datavero.htm` |
 | **TREXIPTV (ES)** (`26 Oct 2026`) | `141[.]95[.]160[.]209` | `2141-284045` | `javamail.tomcat@pdr8-services-05v...` · `8bit+` | `25102026/172949190.html` / `26082026/sportivaonlinexyz.html` |
 | **Mercadona Fidelidad** (`28 Nov 2026`) | `51[.]195[.]117[.]97` | `593-317459` | `@convertkit-mail2.com` · `Delegation` + `8bit+` | `xacto/storage.datavero.htm` |
 | **Mercadona Caja** (`05 Dec 2026`) | `45[.]148[.]103[.]43` | `2141-284045` | `javamail.tomcat@pdr8-services-05v...` · `8bit+` | `dmnusfclick/fotografasvestuvemsshop.html` / `dmnusfclick.html` |
@@ -177,8 +177,8 @@ Because attacker domains, sending IPs, and buckets rotate rapidly, durable SOC d
 
 ---
 ## ◼️ Open Enrichment Tasks
-- Cross-brand December .eml exports: Adeslas, El Corte Inglés, French TREXIPTV, and DHL, as well as the Boots/Dior bridge sample have now been ingested and mapped into Clusters 1 and 2.
-- Confirm ASN and AbuseIPDB reputation across the newly clustered IPv4 set (`141[.]94[.]247[.]208`, `51[.]195[.]117[.]97`, `45[.]148[.]103[.]43`, `178[.]63[.]237[.]151`, `178[.]104[.]185[.]22`, `91[.]107[.]214[.]207`, `45[.]82[.]13[.]142`, `138[.]201[.]92[.]95`, `49[.]13[.]84[.]169`) via [`threat-intel-extractor`](https://github.com/magda-uk/threat-intel-extractor).
+- Cross-brand December `.eml` exports: Adeslas, El Corte Inglés, French TREXIPTV, and DHL, as well as the Boots/Dior bridge sample have now been ingested and mapped into Clusters 1 and 2.
+- Enrichment completed for **18 IPs** via [`threat-intel-extractor`](https://github.com/magda-uk/threat-intel-extractor) (`triage_report.csv`): confirmed `141[.]94[.]247[.]208` as **OVH SAS (`AS16276`, FR)** and mapped recurring hosting across **Hetzner (`AS24940`, 8 IPs)**, **OVH SAS (`AS16276`, 3 IPs)**, and **Global Connectivity Solutions LLP (`AS215540`, 2 IPs: CA/NL)**.
 - Deduplicate the local `raw_emails/` copy of the `23 Dec 2026` DHL sample (`- Copy.eml`) and optionally triage any remaining `26 Dec 2026` DHL arrival if needed for timeline completeness.
 
 ---
