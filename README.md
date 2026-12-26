@@ -31,9 +31,9 @@ The core of this repository consists of detailed, step-by-step incident reports,
 
   Investigation of a UK Motor Finance claim lure sent from a fully authenticated attacker domain (`filmfestivalsdays.com`) passing SPF, DKIM, and strict DMARC (`p=REJECT`). Highlights forged enterprise ESP headers (Klaviyo, Salesforce, Substack), zero-byte "phantom" MIME attachments, subject/sender UI padding, and hidden MITRE CWE Bayesian poisoning.
 
-- 🔴 **[Case: Cloud Storage Billing Phishing (DMARC & MIME Parser Evasion)](./cases/cloud-storage-billing-phishing/README.md)** <img src="https://img.shields.io/badge/Severity-High-critical?style=flat-square&labelColor=black" align="center">
+- 🔴 **[Case: Cloud Storage Billing Phishing (Multi-Wave Rotation, DMARC & MIME Evasion)](./cases/cloud-storage-billing-phishing/README.md)** <img src="https://img.shields.io/badge/Severity-High-critical?style=flat-square&labelColor=black" align="center">
 
-  Analysis of a cloud-storage deletion lure abusing Google Cloud Storage (`storage.googleapis.com/manesiwd/`) and an "Unsubscribe" double-trap. Highlights DMARC evasion via a non-existent `.lvn` TLD, forged `X-Google-Sender-Delegation` headers leaking campaign IDs, bogus `Content-Transfer-Encoding` (`multipart/digest`), and multi-language Bayesian poisoning.
+  Multi-wave analysis (`sb043` → `sb044`, +35 min rotation) of a cloud-storage deletion lure abusing Google Cloud Storage (`storage.googleapis.com/manesiwd/`) and an "Unsubscribe" double-trap. Highlights DMARC evasion via non-existent TLDs (`.lvn` / `.gxq`), forged `X-Google-Sender-Delegation` headers spoofing Gmail's UI (`Trusted Sender`), bogus `Content-Transfer-Encoding` with Base64 switching, and multi-language Bayesian poisoning.
 
 - 🔴 **[Case: Client-Side Credential Harvester (HTML/JS & AppSec Analysis)](./cases/fake-login-js-analysis/README.md)** <img src="https://img.shields.io/badge/Severity-High-critical?style=flat-square&labelColor=black" align="center"> <img src="https://img.shields.io/badge/Type-Simulated_AppSec_Lab-4B0082?style=flat-square&labelColor=black" align="center">
 
