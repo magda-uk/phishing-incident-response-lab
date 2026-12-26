@@ -66,6 +66,10 @@ Focused analyses of emerging real-world email evasion techniques and infrastruct
 
   Technical breakdown of the late-2026 SoftSeal campaign (Guardio Labs) abusing M365 `HybridOnPrem` connectors and Enhanced Filtering to spoof 100+ brands. Documents forensic header hunting clues (`CIP:` vs `H:`, `X-OriginatorOrg` mismatch, `SFP:1501`) and Microsoft's hardening guidance.
 
+- **[Multi-Campaign Clustering: GCS, `8bit+` Mailer Kit & Redirector Abuse](./threat-intel/campaign-clustering-gcs-evasion.md)** ![Topic: Campaign Clustering](https://img.shields.io/badge/Topic-Campaign_Clustering-4B0082?style=flat-square&labelColor=000000)
+
+  Cross-case CTI brief correlating bulk-triaged samples into three clusters: the `8bit+`/OVH kit (*Mercadona Foodbox* + *TREXIPTV*), the shared `adb23topofferwww` GCS bucket (*Mercadona* + *NHS/Medicare*), and the `share.google` redirector chain (*TV Licensing* Waves 1 & 2)plus emerging Nov–Dec 2026 template recycling leads.
+
 ## 🐍 Python Automation Engine (Bulk Triage)
 
 To streamline initial triage and eliminate repetitive manual work, this laboratory includes a zero-dependency Python toolkit ([`automation/`](./automation/README.md)) engineered to handle real-world email evasion techniques in bulk:
