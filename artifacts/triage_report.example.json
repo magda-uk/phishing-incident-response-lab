@@ -1,31 +1,89 @@
-[{
-  "_comment": "Example report only. Real triage reports are excluded via .gitignore.",
-  "case_001.eml": {
-    "metadata": {
-      "Subject": "Example phishing email",
-      "From": "sender@example.com",
-      "To": "recipient@example.com"
-    }
-  }
-},
-
-
 {
-  "case_001.eml": {
-    "metadata": {
-      "Subject": "Example phishing email",
-      "From": "sender@example.com",
-      "To": "recipient@example.com",
-      "Date": "YYYY-MM-DD",
-      "Return-Path": "return@example.com",
-      "Message-ID": "<message-id-redacted>"
+    "YOUR AGREEMENT QUALIFIES... .eml": {
+        "metadata": {
+            "Subject": "YOUR AGREEMENT QUALIFIES... [Korean Bayesian Padding]",
+            "From": "Motor Finance Review <_____________________8RTDSZ7L6@filmfestivalsdays[.]com>",
+            "To": "\"[[REDACTED_EMAIL]]\", s",
+            "Date": "Wed, 03 Jun 2026 13:39:45 -0400",
+            "Return-Path": "<retrun@news[.]filmfestivalsdays[.]com>",
+            "Message-ID": "<0356579369391.066729.2100639181194420@filmfestivalsdays.com>"
+        },
+        "anomalies": [
+            "Fallback raw body extraction used (malformed MIME structure)"
+        ],
+        "attachments": [],
+        "iocs": {
+            "ipv4": [
+                "74[.]117[.]197[.]29"
+            ],
+            "urls": [
+                "hxxp://filmfestivalsdays[.]com/20t6b1h414k4/1.jpg",
+                "hxxp://filmfestivalsdays[.]com/20t6b1h41hhz/2.jpg",
+                "hxxp://filmfestivalsdays[.]com/ra130.php/Z2t2Y3JkZA==/?h=MWQ9MW81MDY5ZTYzZjgyYTFkM2IucTBscG1jeC5BMDE0b3JmZm11cjJ6c2c3cWhfN2UzMTM2Lmg5aXk3&q=cG95cWk=MHRsdDQxNTdiaDh0Af2czT"
+            ],
+            "emails": [
+                "_____________________8RTDSZ7L6@filmfestivalsdays[.]com",
+                "retrun@news[.]filmfestivalsdays[.]com"
+            ]
+        }
     },
-    "attachments": [],
-    "iocs": {
-      "ipv4": [],
-      "urls": [],
-      "emails": ["sender@example.com"]
+    "[REDACTED_USER] ! - 📦 ¡Tu paquete Mercadona Foodbox está listo para el envío! ID#9877.eml": {
+        "metadata": {
+            "Subject": "[REDACTED_USER] ! - 📦 ¡Tu paquete Mercadona Foodbox está listo para el envío! ID#9877",
+            "From": "'MERCADONA®'  <waixk@5s7inwil[.]com>",
+            "To": "[REDACTED_EMAIL]",
+            "Date": "Wed, 14 Oct 2026 16:07:34 -0000",
+            "Return-Path": "<372-332273@lkgame-auto[.]com>",
+            "Message-ID": "<dobuesu1-wyi5wci9-ig6t3ilz-7c6el17h-h2brt7p3@convertkit-mail2.com>"
+        },
+        "anomalies": [
+            "Presence of X-Google-Sender-Delegation header (potential UI spoofing)",
+            "Unrecognised Content-Transfer-Encoding: 8bit+"
+        ],
+        "attachments": [],
+        "iocs": {
+            "ipv4": [
+                "141[.]94[.]247[.]208"
+            ],
+            "urls": [
+                "hxxps://storage[.]googleapis[.]com/xacto/storage.datavero.htm#4VounB4799AhYl91dgnoruowwm372FBEETYGWFTJCMSY332273SQCE646z2?oAhSH6uUhvvoUQRhd-cBIFNcFbZM-jmZdSF"
+            ],
+            "emails": [
+                "372-332273@lkgame-auto[.]com",
+                "waixk@5s7inwil[.]com"
+            ]
+        }
+    },
+    "🔴 IMMEDIATE ACTION REQUIRED_ Your Photos & Videos Are at Risk of Permanent Deletion!.eml": {
+        "metadata": {
+            "Subject": "🔴 IMMEDIATE ACTION REQUIRED: Your Photos & Videos Are at Risk of Permanent Deletion!",
+            "From": "[REDACTED_USER] <alert-526-466525@vcfbh[.]lvn>",
+            "To": "me@aol[.]com",
+            "Date": "Tue, 15 Dec 2026 14:22:57 +0000",
+            "Return-Path": "<526-466525@sb043[.]echohome[.]biz[.]id>",
+            "Message-ID": "<86236-[REDACTED_USER]@W4Umdp1.lvn>"
+        },
+        "anomalies": [
+            "Presence of X-Google-Sender-Delegation header (potential UI spoofing)",
+            "Suspicious Content-Type: multipart/digest",
+            "Unrecognised Content-Transfer-Encoding: BuLhME0aue"
+        ],
+        "attachments": [],
+        "iocs": {
+            "ipv4": [
+                "216[.]244[.]76[.]116",
+                "217[.]18[.]210[.]147",
+                "37[.]59[.]229[.]131"
+            ],
+            "urls": [
+                "hxxps://storage[.]googleapis[.]com/manesiwd/manesiwd.html?act=cl&pid=20670_md&uid=2&vid=1257438&ofid=744&lid=526&cid=466525",
+                "hxxps://storage[.]googleapis[.]com/manesiwd/manesiwd.htmll?act=un&pid=20670_md&uid=2&vid=1257438&ofid=744&lid=526&cid=466525"
+            ],
+            "emails": [
+                "526-466525@sb043[.]echohome[.]biz[.]id",
+                "alert-526-466525@vcfbh[.]lvn",
+                "me@aol[.]com"
+            ]
+        }
     }
-  }
 }
-]
