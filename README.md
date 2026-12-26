@@ -77,6 +77,14 @@ To scale this lab into an end-to-end SecOps workflow, originating IPs extracted 
 
 A Python script enriches the IoCs in bulk via the **AbuseIPDB API** and exports the dataset to **Power BI** for geographic threat mapping—highlighting the *"0% Risk Score" paradox* caused by attackers abusing trusted cloud providers (Hetzner, OVH, Oracle, Google, Amazon SES).
 
+## 🟨 Key Defensive Takeaways (SOC + AppSec)
+
+Across both real-world triage cases and simulated labs, three recurring security principles guide the remediation steps in this repository:
+
+- **Passing Email Auth ≠ Legitimacy:** Authenticated attacker domains (*Motor Finance*) and shared cloud relay abuses (*SoftSeal / ADV260002*) prove that `SPF/DKIM/DMARC = pass` is only one triage signal—always correlate headers (`X-OriginatorOrg`, `Reply-To`, routing hops) with payload context.
+- **HTTPS Does Not Verify Trust:** Valid TLS certificates on lookalike domains or abused cloud buckets (`storage.googleapis.com`) only encrypt traffic in transit; they do not authenticate intent.
+- **Defence in Depth (Identity & Code):** Pair email filtering with **Phishing-Resistant MFA (FIDO2 / WebAuthn)** and secure application design—strict **open-redirect allowlists**, login **rate limiting**, strong password hashing (`Argon2`/`bcrypt`), and `HttpOnly`/`Secure` session cookies.
+
 ## 🟨 Tools & Safe Handling
 
 All artefacts are analysed strictly in isolated environments—never executed locally—with raw `.eml` files and malicious attachments quarantined via `.gitignore`.

@@ -78,25 +78,27 @@ Extracted artifacts identified during the initial triage for threat intelligence
 ## 🔹URL & Infrastructure Analysis
 The email body instructs the user to update their account security by visiting an external link.
 
-- **Deobfuscation & Defanging (CyberChef):**
+➡️ **Deobfuscation & Defanging (CyberChef):**
   To safely analyze and document the malicious link, the raw URL was processed through CyberChef.
-  *   **Raw URL:** `http://limes-plus.com/`
-  *   **Defanged Output:** `hxxp://limes-plus[.]com/`
+  **Raw URL:** `http://limes-plus.com/`   
+  **Defanged Output:** `hxxp://limes-plus[.]com/`
 
    ![CyberChef Defang URL](./images/defang.png)
 
-- **HTTP Header & Infrastructure Analysis:**
+➡️ **HTTP Header & Infrastructure Analysis:**
   Direct interrogation of the landing page's HTTP response (`hxxps://limes-plus[.]com/index.php/lp/en`) revealed critical infrastructure details:
   
-  *   **Compromised Legitimate Server:** The HTML meta tags explicitly returned `generator: Open Journal Systems 3.5.0.5`. This confirms the domain is a legitimate academic publishing platform that has been compromised by the threat actor to host the phishing directory.
+ **Compromised Legitimate Server:** The HTML meta tags explicitly returned `generator: Open Journal Systems 3.5.0.5`. This confirms the domain is a legitimate academic publishing platform that has been compromised by the threat actor to host the phishing directory.
   
-  ![HTML Meta Tags - OJS Generator](./images/html-meta-ojs.png)
+![HTML Meta Tags - OJS Generator](./images/html-meta-ojs.png)
 
-  *   **CDN Masking:** HTTP headers (`server: cloudflare`) indicate the infrastructure is routed through Cloudflare, masking the true origin IP and providing a layer of evasion against automated security scanners. The server is running `PHP/8.2.34` powered by `LiteSpeed`.
+ **CDN Masking:** HTTP headers (`server: cloudflare`) indicate the infrastructure is routed through Cloudflare, masking the true origin IP and providing a layer of evasion against automated security scanners. The server is running `PHP/8.2.34` powered by `LiteSpeed`.
 
-  ![HTTP Headers - Cloudflare & LiteSpeed](./images/http-headers-cloudflare.png)
+![HTTP Headers - Cloudflare & LiteSpeed](./images/http-headers-cloudflare.png)
 
-- **Threat Intelligence (VirusTotal & Evasion):**
+> **Analytical Note (HTTPS Misconception):** Because `limes-plus[.]com` is a legitimate compromised site proxied behind Cloudflare, visitors are presented with a valid HTTPS padlock. TLS only encrypts credentials in transit,it does not verify domain ownership, brand legitimacy, or the integrity of the hosted page.
+
+**Threat Intelligence (VirusTotal & Evasion):**
   *   **VirusTotal Scan:** The root domain currently has a clean reputation score (0/93 malicious detections). 
 
   ![VirusTotal - Clean Domain Score](./images/virustotal-clean-score.png)
@@ -141,6 +143,7 @@ If a user interacts with the phishing infrastructure and submits credentials, th
 1.  **Network Blocking:** Blacklist the root domain `limes-plus.com` on all firewalls and web proxies.
 2.  **Email Quarantine:** Implement a mail gateway rule to drop inbound traffic containing the Reply-To address `mouhisenm333@icloud.com`.
 3.  **Log Review:** Query SIEM/Proxy logs for any internal IP addresses that successfully connected to the malicious URL to identify potential compromises.
+4.  **Enforce Phishing-Resistant MFA:** Migrate users away from SMS OTP and basic push notifications (susceptible to interception and MFA fatigue) toward **FIDO2 / WebAuthn / Passkeys**, which cryptographically bind authentication to the genuine origin domain.
 
 ## 🔹Attack Timeline
 
