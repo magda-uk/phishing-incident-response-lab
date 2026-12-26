@@ -31,6 +31,10 @@ The core of this repository consists of detailed, step-by-step incident reports,
 
   Investigation of a UK Motor Finance claim lure sent from a fully authenticated attacker domain (`filmfestivalsdays.com`) passing SPF, DKIM, and strict DMARC (`p=REJECT`). Highlights forged enterprise ESP headers (Klaviyo, Salesforce, Substack), zero-byte "phantom" MIME attachments, subject/sender UI padding, and hidden MITRE CWE Bayesian poisoning.
 
+- 🔴 **[Case: Cloud Storage Billing Phishing (DMARC & MIME Parser Evasion)](./cases/cloud-storage-billing-phishing/README.md)** <img src="https://img.shields.io/badge/Severity-High-critical?style=flat-square&labelColor=black" align="center">
+
+  Analysis of a cloud-storage deletion lure abusing Google Cloud Storage (`storage.googleapis.com/manesiwd/`) and an "Unsubscribe" double-trap. Highlights DMARC evasion via a non-existent `.lvn` TLD, forged `X-Google-Sender-Delegation` headers leaking campaign IDs, bogus `Content-Transfer-Encoding` (`multipart/digest`), and multi-language Bayesian poisoning.
+
 - 🔴 **[Case: Client-Side Credential Harvester (HTML/JS & AppSec Analysis)](./cases/fake-login-js-analysis/README.md)** <img src="https://img.shields.io/badge/Severity-High-critical?style=flat-square&labelColor=black" align="center"> <img src="https://img.shields.io/badge/Type-Simulated_AppSec_Lab-4B0082?style=flat-square&labelColor=black" align="center">
 
   Static analysis of a defanged JavaScript credential harvesting snippet (`fetch()` exfiltration and post-theft redirection). Breaks down legitimate vs. malicious authentication flows, debunks the HTTPS padlock misconception, and bridges SOC containment with AppSec defences (FIDO2/WebAuthn, open-redirect validation, and session hardening).
@@ -59,7 +63,7 @@ The core of this repository consists of detailed, step-by-step incident reports,
 
 Focused analyses of emerging real-world email evasion techniques and infrastructure abuses relevant to SOC triage:
 
-- 🛡️ **[SoftSeal: M365 Email Authentication Bypass (ADV260002)](./threat-intel/softseal-m365-auth-bypass.md)** <img src="https://img.shields.io/badge/Topic-SPF%2FDMARC%2FARC_Bypass-4B0082?style=flat-square&labelColor=black" align="center">
+-  **[SoftSeal: M365 Email Authentication Bypass (ADV260002)](./threat-intel/softseal-m365-auth-bypass.md)** <img src="https://img.shields.io/badge/Topic-SPF%2FDMARC%2FARC_Bypass-4B0082?style=flat-square&labelColor=black" align="center">
 
   Technical breakdown of the late-2026 SoftSeal campaign (Guardio Labs) abusing M365 `HybridOnPrem` connectors and Enhanced Filtering to spoof 100+ brands. Documents forensic header hunting clues (`CIP:` vs `H:`, `X-OriginatorOrg` mismatch, `SFP:1501`) and Microsoft's hardening guidance.
 
@@ -77,17 +81,17 @@ To scale this lab into an end-to-end SecOps workflow, originating IPs extracted 
 
 A Python script enriches the IoCs in bulk via the **AbuseIPDB API** and exports the dataset to **Power BI** for geographic threat mapping—highlighting the *"0% Risk Score" paradox* caused by attackers abusing trusted cloud providers (Hetzner, OVH, Oracle, Google, Amazon SES).
 
-## 🟨 Key Defensive Takeaways (SOC + AppSec)
+## 🔰 Key Defensive Takeaways (SOC + AppSec)
 
 Across both real-world triage cases and simulated labs, three recurring security principles guide the remediation steps in this repository:
 
 - **Passing Email Auth ≠ Legitimacy:** Authenticated attacker domains (*Motor Finance*) and shared cloud relay abuses (*SoftSeal / ADV260002*) prove that `SPF/DKIM/DMARC = pass` is only one triage signal—always correlate headers (`X-OriginatorOrg`, `Reply-To`, routing hops) with payload context.
 - **HTTPS Does Not Verify Trust:** Valid TLS certificates on lookalike domains or abused cloud buckets (`storage.googleapis.com`) only encrypt traffic in transit; they do not authenticate intent.
-- **Defence in Depth (Identity & Code):** Pair email filtering with **Phishing-Resistant MFA (FIDO2 / WebAuthn)** and secure application design—strict **open-redirect allowlists**, login **rate limiting**, strong password hashing (`Argon2`/`bcrypt`), and `HttpOnly`/`Secure` session cookies.
+- **Defence in Depth (Identity & Code):** Pair email filtering with **Phishing-Resistant MFA (FIDO2 / WebAuthn)** and secure application design-strict **open-redirect allowlists**, login **rate limiting**, strong password hashing (`Argon2`/`bcrypt`), and `HttpOnly`/`Secure` session cookies.
 
 ## 🟨 Tools & Safe Handling
 
-All artefacts are analysed strictly in isolated environments—never executed locally—with raw `.eml` files and malicious attachments quarantined via `.gitignore`.
+All artefacts are analysed strictly in isolated environments -never executed locally with raw `.eml` files- and malicious attachments quarantined via `.gitignore`.
 
 | Phase | Tools Used |
 | :--- | :--- |
