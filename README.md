@@ -9,11 +9,15 @@
 
 This repository serves as a dedicated laboratory for analysing phishing campaigns, malicious artefacts, and end‑to‑end incident response workflows. It is designed to demonstrate practical, real‑world Blue Team skills focused on email security, threat actor infrastructure analysis, and safe triage methodologies.
 
-Phishing remains a primary initial access vector, but it is often just the first step in a broader attack chain (incorporating Spoofing, Credential Harvesting, and MFA Fatigue). This lab moves beyond theory, applying strict SOC evidence-handling procedures to investigate live, real-world malicious emails.
+Phishing remains a primary initial access vector, but it is often just the first step in a broader attack chain (incorporating Spoofing, Credential Harvesting, MFA Fatigue, and Cloud Account Takeover). This lab moves beyond theory, applying strict SOC evidence-handling procedures to investigate live, real-world malicious emails alongside simulated post-compromise cloud log scenarios.
 
 ## 🟨 Incident Triage Dashboard
 
 The core of this repository consists of detailed, step-by-step incident reports, categorized by threat severity to demonstrate a full spectrum of SOC analysis, from critical credential harvesting to benign commercial spam.
+
+- 🚨 **[Case: M365 Business Email Compromise (BEC) & Malicious Forwarding Rule](./cases/bec-forwarding-rules/README.md)** <img src="https://img.shields.io/badge/Severity-Critical-8B0000?style=flat-square&labelColor=black" align="center"> <img src="https://img.shields.io/badge/Type-Simulated_UAL_Lab-4B0082?style=flat-square&labelColor=black" align="center">
+
+  Post-compromise cloud investigation using simulated Microsoft 365 Unified Audit Logs (UAL). Reconstructs the attack timeline from an anomalous Entra ID sign-in (`UserLoggedIn`) to persistence via a hidden Exchange inbox rule (`New-InboxRule`) targeting financial keywords, complete with an IoC table and containment actions.
 
 - 🔴 **[Case: Santander / inFakt Invoice Campaign](./cases/santander-invoice-phishing/README.md)** <img src="https://img.shields.io/badge/Severity-High-critical?style=flat-square&labelColor=black" align="center">
 
@@ -78,7 +82,8 @@ phishing-incident-response-lab/
 ├── automation/             # Custom Python triage toolkit (eml_parser, ioc_extractor, triage)
 ├── cases/                  # Consolidated incident reports (see Dashboard above)
 │   └── <case-name>/
-│       ├── incident-report.md
+│       ├── README.md       # Full incident report & triage findings
+│       ├── artifacts/      # Sanitised IoCs or audit log exports (JSON)
 │       └── images/         # Redacted evidence & header screenshots
 └── raw_emails/             # Local quarantine for live .eml files (gitignored)
 ```
