@@ -31,6 +31,10 @@ The core of this repository consists of detailed, step-by-step incident reports,
 
   Investigation of a UK Motor Finance claim lure sent from a fully authenticated attacker domain (`filmfestivalsdays.com`) passing SPF, DKIM, and strict DMARC (`p=REJECT`). Highlights forged enterprise ESP headers (Klaviyo, Salesforce, Substack), zero-byte "phantom" MIME attachments, subject/sender UI padding, and hidden MITRE CWE Bayesian poisoning.
 
+- 🔴 **[Case: Client-Side Credential Harvester (HTML/JS & AppSec Analysis)](./cases/fake-login-js-analysis/README.md)** <img src="https://img.shields.io/badge/Severity-High-critical?style=flat-square&labelColor=black" align="center"> <img src="https://img.shields.io/badge/Type-Simulated_AppSec_Lab-4B0082?style=flat-square&labelColor=black" align="center">
+
+  Static analysis of a defanged JavaScript credential harvesting snippet (`fetch()` exfiltration and post-theft redirection). Breaks down legitimate vs. malicious authentication flows, debunks the HTTPS padlock misconception, and bridges SOC containment with AppSec defences (FIDO2/WebAuthn, open-redirect validation, and session hardening).
+
 - 🟠 **[Case: NHS / Medicare Credential Harvesting](./cases/nhs-medicare-credential-harvesting/README.md)** <img src="https://img.shields.io/badge/Severity-Medium-FF8C00?style=flat-square&labelColor=black" align="center">
 
   Detailed credential harvesting investigation targeting victims with a fake "Free Medicare Kit" lure. Analyzes advanced evasion techniques, including the abuse of legitimate Google Cloud Storage (`storage.googleapis.com`) for payload hosting, DGA return-path routing, and manual extraction of Base64-tracked URLs hidden within HTML attributes.
