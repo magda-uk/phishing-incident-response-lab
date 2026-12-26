@@ -156,23 +156,23 @@ Because attacker domains, sending IPs, and buckets rotate rapidly, durable SOC d
 
 
 ### 1. Malformed MIME / Header Transport Rule (Cluster 1):
-   Header "Content-Transfer-Encoding" matches regex: ^(8bit|7bit|base64|quoted-printable)[^a-zA-Z0-9\s]
+   `Header "Content-Transfer-Encoding"` matches regex: `^(8bit|7bit|base64|quoted-printable)[^a-zA-Z0-9\s]`
    -> Catches "8bit+" and similar non-standard encoding anomalies.
    
 
 ### 2. Shared Cloud Storage Phishing Pattern (Clusters 1 & 2):
-   URL host == "storage.googleapis.com"
-   AND path matches: /\d{8}/[a-z0-9_-]+\.html(#|$)
+   `URL host == "storage.googleapis.com"`
+   AND `path matches: /\d{8}/[a-z0-9_-]+\.html(#|$)`
    -> Flag for time-of-click sandbox detonation rather than blocking the root domain globally.
 
 ### 3. Trusted Redirector Abuse (Cluster 3):
-   URL matches: ^https?://(www\.)?google\.com/share\.google\?q=
-   -> Follow redirect chain in isolated sandbox; quarantine if query string injects victim email (?email=).
+   `URL matches: ^https?://(www\.)?google\.com/share\.google\?q=`
+   -> Follow redirect chain in isolated sandbox; quarantine if query string injects victim email `(?email=)`.
 
 ### 4. Cross-Header Spoofing & Auth-Independent Triage:
-   - Flag external mail carrying "X-Google-Sender-Delegation" from non-Google relays.
-   - Flag Display Names containing high-risk brands + "®" or letter-spacing (e.g., T R E X) when envelope domain mismatches official brand domains.
-   - Pair email filtering with Phishing-Resistant MFA (FIDO2 / WebAuthn / Passkeys) so stolen credentials fail at sign-in.
+   - Flag external mail carrying `"X-Google-Sender-Delegation"` from non-Google relays.
+   - Flag Display Names containing high-risk brands + `"®"` or letter-spacing `(e.g., T R E X)` when envelope domain mismatches official brand domains.
+   - Pair email filtering with Phishing-Resistant MFA `(FIDO2 / WebAuthn / Passkeys)` so stolen credentials fail at sign-in.
 
 
 ---
