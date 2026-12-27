@@ -46,7 +46,7 @@ The core of this repository consists of detailed, step-by-step incident reports,
 
   Analysis of a credential harvesting campaign spoofing TV Licensing. Demonstrates advanced email filter bypass techniques through the hijacking of a high-reputation educational domain (`unal[.]edu[.]co`) combined with the abuse of legitimate Amazon SES routing infrastructure.
 
-- 🟠 **[Case: TREXIPTV (GCS Hosting & URL Fragment Tracking)](./cases/trexiptv-cloud-abuse/README.md)** <img src="https://img.shields.io/badge/Severity-Medium-FF8C00?style=flat-square&labelColor=black" align="center">
+- 🟠 **[Case: TREXIPTV (GCS Hosting & URL Fragment Tracking)](./cases/trexiptv-cloud-infrastructure-abuse/README.md)** <img src="https://img.shields.io/badge/Severity-Medium-FF8C00?style=flat-square&labelColor=black" align="center">
 
   Analysis of a Spanish-language streaming lure abusing Google Cloud Storage (`storage[.]googleapis[.]com`) to host HTML payloads organised in date-stamped buckets. Highlights automated Java/Tomcat mass-mailing infrastructure, client-side victim tracking via URL `#` fragments, and filtering of benign XML namespace false positives (`w3.org`).
 
