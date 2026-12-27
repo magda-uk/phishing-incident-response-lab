@@ -63,14 +63,14 @@ def main():
                         email_data.get("recipient_hints", []),
                         extra_redactions,
                     )
-                    report_key = redact_text(file_name, emails_to_redact, locals_to_redact)    
+                    report_key = redact_text(file_name, emails_to_redact, locals_to_redact)
 
-                    master_report[report_key] = {
-                        "metadata": clean_metadata,
-                        "anomalies": email_data["anomalies"],
-                        "attachments": email_data["attachments"],
-                        "iocs": extracted_iocs,
-                    }
+                master_report[report_key] = {
+                    "metadata": clean_metadata,
+                    "anomalies": email_data["anomalies"],
+                    "attachments": email_data["attachments"],
+                    "iocs": extracted_iocs,
+                }
                 
         except Exception as e:
             print(f"[-] Skipping '{file_name}' due to read error: {e}")
